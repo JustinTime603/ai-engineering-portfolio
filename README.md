@@ -64,7 +64,7 @@ In V2 every decision gets a number (80+ so far), every phase has written criteri
 
 ## What's next
 
-I want to finish V2 so I can give it a goal, like "build me a new app", and it brainstorms with me, runs all the agents it needs, asks Claude when it's stuck, only comes to me when nobody can fix it, and comes back when it's done. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
+I want to finish V2 so I can give it a goal, like "build me a new app", and it brainstorms with me, runs all the agents it needs, asks Claude when it's stuck, only comes to me when nobody can fix it, and comes back when it's done. Agents earn more freedom on a [Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder): the better their work, backed by real data, the more they can do on their own, while a reviewer keeps checking. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
 
 ## Want to go deeper?
 

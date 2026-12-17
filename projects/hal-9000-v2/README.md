@@ -38,6 +38,7 @@ flowchart TD
     MEM[Memory and knowledge]:::target
     SK[Skill registry and<br/>capability-gap detection]:::target
     SB[Container sandbox]:::target
+    TL[Trust Ladder<br/>agents earn autonomy<br/>with their track record]:::target
     HW[Hermes: skill lifecycle<br/>manager]:::target
     LIB[(Personal AI<br/>Skill Library)]:::target
     ORC -.-> ROLES
@@ -47,6 +48,8 @@ flowchart TD
     ORC -.job reports.-> HW
     HW -.proposes new or refined skills.-> AG
     HW -.-> LIB
+    TL -.sets autonomy level.-> PE
+    AU -.track record.-> TL
     classDef target stroke-dasharray: 5 5,fill:#f6f6f6,color:#555
 ```
 
@@ -62,6 +65,7 @@ flowchart TD
 | Model roles: main + independent reviewer | **Tested in proposal mode** | Main model `qwen3.8`, reviewer `gemma4:26b`. Phase 1 accepted conditionally, as proposal mode only |
 | Docker for evaluation | **Implemented** (eval harness) | Model-proposed code is executed only inside Docker when the eval grades it. This is new V2 tooling, not the V1 sandbox carried over |
 | Runtime container sandbox | **Designed** (Phase 4) | Docker or Podman on WSL2, network off, read-only mounts, for running skill code. Not built. The patch-testing sandbox on my V1 page belongs to V1 |
+| Trust Ladder (agents earn autonomy from their track record) | **Levels designed; earning them planned** | Autonomy levels A0 to A3 and risk classes R0 to R4 plus X are in the architecture. Today V2 runs at A0/A1. See [The Trust Ladder](#the-trust-ladder) |
 | Hermes as skill lifecycle manager | **Designed / researched** (target, still open) | Agents report finished jobs to Hermes; it notes which skills were used and proposes refined or new skills for the Skill Library. Proposals pass the approval gate; Hermes never activates a skill itself. The decisions recorded so far (16 Dec) cover a narrower first step: Hermes Agent as an isolated worker that only reads shared skills. Not installed |
 | Memory, knowledge, skills, gap detection | **Planned** (Phases 2 to 4) | Specified in the architecture documents |
 | Qwen4-35B-A3B as the main model | **Chosen direction, not yet tested in V2** | I'm moving the main model from qwen3.8 to Qwen4. The plan: Qwen4 (quantized with Unsloth, served by llama.cpp because Ollama can't load these files yet) as the main model, with a reviewer from a different model family on Ollama. Qwen4 already proved itself in [Night Shift](../local-ai-model-lab.md); inside V2 it still has to pass the same 32-task eval first |
@@ -75,6 +79,33 @@ flowchart TD
 | Clean export test of Phase 0 | `git archive` of the commit, fresh venv, full check | Packages came from a local cache, not a fresh install from the index |
 
 More in [Evaluating local models honestly](../../case-studies/evaluating-local-models.md).
+
+## The Trust Ladder
+
+This is the heart of where HAL is going. **Agents earn autonomy.** They start with almost none, and every time they do good work, and can back it up with real data, they can move one step up. They shouldn't be afraid to make mistakes. Mistakes on a low step are cheap, and they're how we learn what an agent is good at. But nobody climbs on a feeling or on a model saying "trust me". They climb on numbers.
+
+```mermaid
+flowchart BT
+    A0[A0 Advisory<br/>only proposes, I do everything] --> A1
+    A1[A1 Supervised<br/>reads on its own, asks for every change] --> A2
+    A2[A2 Bounded<br/>small reversible changes on its own,<br/>inside the task and budget] --> A3
+    A3[A3 Mostly autonomous<br/>real changes on its own for proven task types,<br/>reviewer and audits keep checking]
+    A3 -.mistakes or bad data.-> A2
+```
+
+How an agent moves up:
+
+1. **It builds a track record.** Every action is already in the audit log. From that: how many tasks it finished, how many passed review and tests, how many it got wrong.
+2. **It proposes its own promotion, with the data.** "Last 50 tasks of this type: 48 correct, 0 safety issues."
+3. **I approve the step.** An agent can never promote itself. The data makes the case, I make the call.
+4. **It can also go down.** Mistakes, a failing reviewer check, or bad data and it drops a step until it proves itself again.
+
+Even at the top, some things never change:
+- The reviewer keeps checking its work, and the audit log keeps recording everything.
+- Deleting things or anything that leaves my PC (risk classes R3 and R4) always needs my yes.
+- Changing its own safety rules (class X) is never allowed, at any level.
+
+**Status:** the levels A0 to A3 and the risk classes are **designed** in the V2 architecture. V2 runs at A0/A1 today. Earning levels from a track record is **planned**: that's the next big thing to build after memory.
 
 ## Where this is going: the end goal
 
@@ -101,7 +132,7 @@ flowchart TD
     R --> H[Hermes: learn from the job,<br/>propose skill updates]
 ```
 
-The safety foundation in V2 is what makes this possible. Every agent action still goes through the gateway, the policy and the audit log. Sending anything to Claude needs limits on what data leaves my PC and what it costs. And new skills or more autonomy get approved step by step, not taken.
+The safety foundation in V2 is what makes this possible. Every agent action still goes through the gateway, the policy and the audit log. Sending anything to Claude needs limits on what data leaves my PC and what it costs. And agents get more autonomy by climbing the [Trust Ladder](#the-trust-ladder), not by taking it.
 
 ## Why this design
 
