@@ -71,7 +71,8 @@ I want to finish V2 so I can give it a goal, like "build me a new app", and it b
 1. [Engineering journey](engineering-journey.md): the whole story from day one, chapter by chapter.
 2. [HAL 9000 V2 architecture](projects/hal-9000-v2/README.md#architecture): what's actually built and what's still the plan.
 3. [Evaluating local models honestly](case-studies/evaluating-local-models.md): the one failed test that taught me the most.
-4. [Evidence and claims](docs/evidence-and-claims.md): where every number comes from, and its limits.
+4. [Design decisions I'd defend live](docs/design-decisions.md): six choices, the alternatives, and why.
+5. [Evidence and claims](docs/evidence-and-claims.md): where every number comes from, and its limits.
 
 ## Stack
 
