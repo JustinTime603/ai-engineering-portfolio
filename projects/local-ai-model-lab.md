@@ -22,6 +22,10 @@ flowchart LR
     K --> F[Final report +<br/>lessons learned]
 ```
 
+**The problem I had to solve first.** In my first Night Shift attempts, Unsloth Studio kept stopping to ask me to approve things. That kills the whole idea of building while I sleep. So I changed the setup: **all the permission questions come first.** In the first ten minutes the model inspects everything, writes down every decision and permission it will need as an approval checklist (like "may I use FastAPI and SQLite", "may I create the app in this folder", "localhost only"), and stops. I go through that list once. After that it just builds, inside exactly what I approved, without asking again.
+
+It's the same idea as the [Trust Ladder](hal-9000-v2/README.md#the-trust-ladder) in HAL: decide the boundaries up front, then let the agent work freely inside them.
+
 The prompt says what to build, what it's not allowed to touch, the time budget, the definition of done, and that it has to keep checkpoints and an honest log. First the model only looks around and writes a preflight report, a plan and an approval checklist. Then it stops. Only after I approve the checklist does it start building.
 
 **Fun fact:** ChatGPT planned the build at about 4 hours, so the prompt got a 4-hour budget. In the end Qwen4 finished it in about 30 minutes of actual work. That's my own timing, not something the logs measured, but it shows how far off plans for AI work can be, in both directions.
