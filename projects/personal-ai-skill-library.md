@@ -37,6 +37,22 @@ flowchart LR
 
 ## Planned
 
+Two skills I want next, because they close the loop:
+
+- **A structure skill.** When I find a project structure that works (and I think I have one now, from V2: architecture docs, phases with written criteria, a decision log, a handoff file), I want to capture it as a skill so every new project starts with it instead of from scratch.
+- **A review skill.** At the end of every project, an agent reviews the whole project: what worked, what didn't, and what we changed along the way and why. Because if we had to change something during a project, good or bad, that usually means a skill behind it also needs to change. Those findings become proposed updates to the skills themselves.
+
+```mermaid
+flowchart LR
+    S[Skills + structure] --> P[Project]
+    P --> R[Review skill:<br/>what worked, what changed, why]
+    R --> U[Proposed skill updates]
+    U -->|I approve| S
+```
+
+So the library keeps improving from real projects, not from guesses. Later Hermes should run this loop for every agent job inside HAL.
+
+
 A foundation layer (principles and standards) next to the skills layer, and skills for task decomposition and adversarial review. These are proposals, not built.
 
 In the HAL 9000 V2 target design, Hermes manages this library's lifecycle: it learns from finished agent jobs and proposes new or refined skills, which are only added after approval. See [HAL 9000 V2](hal-9000-v2/README.md#status-by-capability). Not built.
