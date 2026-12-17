@@ -38,6 +38,7 @@ So yeah, all of this is about seven weeks of work.
 | Security testing of agents (prompt injection, path escapes, token leaks) | [V1 what worked](projects/hal-9000-v1/README.md#what-worked), [Phase 1 eval](case-studies/evaluating-local-models.md#results) |
 | Running local LLMs (Ollama, GGUF, quantization with Unsloth) | [V2 status by capability](projects/hal-9000-v2/README.md#status-by-capability), [Night Shift](projects/local-ai-model-lab.md) |
 | Directing AI coding agents (Claude Code, Codex, local models, handoffs between them) | [How I work](#how-i-work), [Night Shift](projects/local-ai-model-lab.md) |
+| Making and defending design trade-offs | [Design decisions I'd defend live](docs/design-decisions.md) |
 | Knowing when to stop and start over | [From patches to foundations](case-studies/from-patches-to-foundations.md) |
 
 ## The biggest lesson so far
