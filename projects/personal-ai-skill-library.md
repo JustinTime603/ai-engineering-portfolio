@@ -37,8 +37,9 @@ flowchart LR
 
 ## Planned
 
-Two skills I want next, because they close the loop:
+Three skills I want next. The first one is a mindset, the other two close the loop:
 
+- **"It's okay to make mistakes."** I think this is one of the most important ones. When an agent feels it must always deliver a perfect answer, it starts making things up: fake results, tests that don't really test anything, confident answers it can't back up. I'd rather hear "I couldn't do this" or "I'm not sure". The skill tells agents: give the best output you honestly can, say clearly what you couldn't do, and that's fine. An honest "no" is worth more than a made-up "yes". It also fits the Trust Ladder, where mistakes on a low step are how agents learn.
 - **A structure skill.** When I find a project structure that works (and I think I have one now, from V2: architecture docs, phases with written criteria, a decision log, a handoff file), I want to capture it as a skill so every new project starts with it instead of from scratch.
 - **A review skill.** At the end of every project, an agent reviews the whole project: what worked, what didn't, and what we changed along the way and why. Because if we had to change something during a project, good or bad, that usually means a skill behind it also needs to change. Those findings become proposed updates to the skills themselves.
 
