@@ -19,8 +19,8 @@ flowchart TD
     U[User] --> CLI[CLI]
     CLI --> ORC[Orchestrator<br/>read-only task loop]
     ORC --> MG[Model Gateway<br/>loopback only]
-    MG --> RT[Ollama on 127.0.0.1<br/>main: qwen3.8 · reviewer: gemma4<br/>tested in Phase 1]
-    MG -.-> Q4[Qwen4-35B-A3B, quantized<br/>via Unsloth / llama.cpp<br/>candidate main model]:::target
+    MG --> RT[Ollama on 127.0.0.1<br/>Phase 1 test: qwen3.8 main<br/>gemma4 reviewer]
+    MG -.-> Q4[Qwen4-35B-A3B, quantized<br/>via Unsloth / llama.cpp<br/>new main model, next to test]:::target
     ORC --> TG[Tool Gateway<br/>validate → policy → approval → run → audit]
     subgraph PC[Protected core]
         PE[Policy engine<br/>default deny]
@@ -64,7 +64,7 @@ flowchart TD
 | Runtime container sandbox | **Designed** (Phase 4) | Docker or Podman on WSL2, network off, read-only mounts, for running skill code. Not built. The patch-testing sandbox on my V1 page belongs to V1 |
 | Hermes as skill lifecycle manager | **Designed / researched** (target, still open) | Agents report finished jobs to Hermes; it notes which skills were used and proposes refined or new skills for the Skill Library. Proposals pass the approval gate; Hermes never activates a skill itself. The decisions recorded so far (16 Dec) cover a narrower first step: Hermes Agent as an isolated worker that only reads shared skills. Not installed |
 | Memory, knowledge, skills, gap detection | **Planned** (Phases 2 to 4) | Specified in the architecture documents |
-| Qwen4-35B-A3B as the main model | **Researched / next candidate** | The plan: Qwen4 (quantized with Unsloth, served by llama.cpp because Ollama can't load these files yet) as the main model, with a reviewer from a different model family on Ollama. Qwen4 already proved itself in [Night Shift](../local-ai-model-lab.md); inside V2 it still has to pass the same 32-task eval first |
+| Qwen4-35B-A3B as the main model | **Chosen direction, not yet tested in V2** | I'm moving the main model from qwen3.8 to Qwen4. The plan: Qwen4 (quantized with Unsloth, served by llama.cpp because Ollama can't load these files yet) as the main model, with a reviewer from a different model family on Ollama. Qwen4 already proved itself in [Night Shift](../local-ai-model-lab.md); inside V2 it still has to pass the same 32-task eval first |
 
 ## Evidence
 

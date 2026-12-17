@@ -101,6 +101,7 @@ What I'd point an AI lead to:
 - **The reviewer can block, but never approve.** If the reviewer finds nothing, that doesn't add trust, and the report says so.
 - **Honest limits, in the design itself.** The monitor runs under the same Windows account, so it can *detect* tampering but not *prevent* it. The architecture says exactly that.
 - **Two coding agents, one source of truth.** Claude and Codex both work on V2. They can't talk to each other, so they share a handoff file with rules: label what's verified, reported or assumed; never overwrite the other's work; and a proposal or a green test isn't approval.
+- **Moving to Qwen4.** After Night Shift showed what Qwen4 can do, I'm switching V2's main model from qwen3.8 to Qwen4-35B-A3B, with a reviewer from a different model family. Inside V2 it still has to pass the same eval first.
 - **Research before installing anything.** I looked into Hermes Agent (Nous Research) as a future worker and skill-library manager, and sized Qwen4 GGUF quantizations with SSD offloading against my hardware. Both are written proposals. Nothing gets downloaded or installed without a separate yes from me.
 
 ## Chapter 5. Side projects (16 to 17 December)
