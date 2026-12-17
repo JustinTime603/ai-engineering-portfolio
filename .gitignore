@@ -1,0 +1,32 @@
+# Never publish private runtime state, archives or secrets
+.agent_state/
+runtime/
+*.db
+*.sqlite
+*.sqlite3
+*.bundle
+*.patch
+*.zip
+*.tar.gz
+*.log
+.env
+.env.*
+*token*
+*secret*
+*.key
+*.pem
+
+# Python and editor noise
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Internal working notes
+_private/
