@@ -106,7 +106,7 @@ What I'd point an AI lead to:
 
 ## Chapter 5. Side projects (16 to 17 December)
 
-**Personal AI Skill Library.** Reusable skills for my AI assistants that work in Claude Code, Codex and later HAL. Shared, personal and work skills are kept apart by configuration and a checker, not by trusting a model's judgement. Four shared skills so far, each with a validation run. [Details](projects/personal-ai-skill-library.md).
+**Personal AI Skill Library.** I got into skills from streams and videos by people in the AI community, mostly Lauren Tan, and started using public skills, mainly her pstack collection. That made me want my own library. Reusable skills for my AI assistants that work in Claude Code, Codex and later HAL. Shared, personal and work skills are kept apart by configuration and a checker, not by trusting a model's judgement. Four shared skills so far, each with a validation run. [Details](projects/personal-ai-skill-library.md).
 
 **Night Shift.** This one's special to me because Claude didn't build it. **My own local model did:** Qwen4-35B-A3B, quantized, running in Unsloth Studio on my 4090. ChatGPT helped me write the prompts. The model first writes a plan and stops, I approve a checklist, and then it works for up to four hours on its own with checkpoints. When its context or tool budget runs out, it writes an honest status report and I resume it. ChatGPT estimated the build would take about 4 hours. Qwen4 actually did it in about 30 minutes (my own timing).
 

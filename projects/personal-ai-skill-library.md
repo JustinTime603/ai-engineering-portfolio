@@ -3,6 +3,10 @@
 **Status:** early. Four shared skills, created December 2026. Separate repository from HAL.
 **My role:** I came up with the structure and the rules; AI assistants wrote and validated the skills.
 
+## How it started
+
+Before December I honestly didn't know what "skills" for AI assistants were. Then I was watching streams and videos from people in the AI community talking about them, mostly Lauren Tan, and I got curious. I started using public skills in my own projects, mainly from her pstack collection (MIT licence), things like "prove it works" and "explain the number". They made such a difference in how my coding agents behaved that I wanted my own library: skills I control, sorted my way, that work across all my AI tools.
+
 ## What it is
 
 My own small library of reusable engineering skills (`SKILL.md` plus a manifest and a validation record) that work across AI assistants: Claude Code, Codex, and later HAL. The core instructions are platform independent; per-platform adapters are kept separate and nothing installs itself.
