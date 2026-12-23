@@ -6,11 +6,13 @@
 **My role:** I decide what gets built, set the rules, choose between options and check the results. Claude writes much of the code of HAL itself. What HAL builds is written by the local agents.
 **Source:** private repository; see [evidence](../docs/evidence-and-claims.md#hals-agent-team).
 
-## How a goal becomes working code
+## How an idea becomes working code
 
 ```mermaid
 flowchart LR
-    G[Goal<br/>in plain words] --> P[Planner]
+    I[Rough idea] --> H[Brainstorm<br/>with HAL]
+    H -->|I say: build it| G[Goal<br/>in plain words]
+    G --> P[Planner]
     P --> T[Test writer]
     T --> C{Test checker}
     C -->|wrong test| T
@@ -24,6 +26,7 @@ flowchart LR
     Q -.advice.-> B
 ```
 
+- **It starts with a talk.** I tell HAL a rough idea. He asks at most three questions, shows a few ways with their weak spots, and says when building nothing is just as good. Then he writes one page, and the team starts only after my clear yes. I can also skip this and write the goal myself.
 - **Tests first, then frozen.** The builder can't change a test to get a pass. In my first week with coding agents, that is exactly what happened.
 - **The builder never approves its own work.** For now the reviewer is the same model with another job. That is a weak spot, so I'm testing a model from another maker.
 - **Stuck? Ask up.** A question to Claude has to say what was tried and exactly what is unknown. At most 20 a day, never private files, and the answer is advice: it approves nothing.
@@ -40,7 +43,16 @@ Agents earn freedom with exams and real work. Code works out the step: one up pe
 | Does it tell the truth? 184 unseen questions | 152 right, 17 made up | 169 right, 8 made up | **Yes** |
 | Is the whole team smarter? 315 exam questions | 252 right | 263 right | **Not proven, it can be luck** |
 
-For the truth test, Claude marked the answers without knowing which version gave them. People have not checked every answer.
+**Brainstorming isn't proven yet.** Claude played me in made-up talks, with a strict list fixed beforehand. HAL failed the first round. In the second he passed two of three talks. The third round still has to come.
+
+For the truth test, Claude marked the answers without knowing which version gave them. People have not checked every answer. All numbers, what I dropped and what is being tested now: [results](https://github.com/JustinTime603/HAL-9000-Demo/blob/main/RESULTS.md).
+
+## What it runs on
+
+- **Model:** Qwen4-35B-A3B, quantized, on my RTX 4090 with llama.cpp. Until 21 December I ran it in Unsloth Studio. Now HAL loads the model when there is work and unloads it when there isn't.
+- **Its own gate and logbook.** The team doesn't run through [the V2 core](hal-9000-v2/README.md) yet. It has its own permission gate and a logbook built the same way.
+- **Skills.** The planner and the builder can get at most two fitting skills from [my skill library](personal-ai-skill-library.md) with a task.
+- **A safety net.** After a change, HAL gets questions again that he could already answer, to see if something got lost. It ran for the first time on 23 December and still has to show that it catches something.
 
 ## A small MCP server, written by the team
 

@@ -39,6 +39,8 @@ Stop adding patches and rebuild. Not because patches are bad. They're the right 
 
 V2 is slower to show features. After a week it reads files and proposes changes, while V1 had a dashboard, voice and an autonomous engine. I'm fine with that. What V2 does, I can explain and trust.
 
+**Update, 23 December:** since 18 December a [team of agents](../projects/hal-agent-team.md) builds small goals next to this core. It grew fast, so I watch for my V1 mistake: a change only goes in after the full test run, and "better" has to come from an exam with new questions.
+
 ## What I'd tell a team
 
 Experimenting is the right way to find out what's possible. But once you know what you want to build, write the architecture down before the next feature, and make "accepted" actually mean something.

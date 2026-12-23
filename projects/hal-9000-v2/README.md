@@ -2,7 +2,7 @@
 
 **Status:** in development. Phase 1 of 7. Started 10 December 2026 (internal working name: JARVIS Next).
 **My role:** I'm the product owner and architect. Claude Code and Codex build it, and I accept each phase against written criteria. There are more than 80 numbered decisions in the decision log.
-**Newer:** since 18 December a team of local agents builds small goals next to this core: [HAL's agent team](../hal-agent-team.md). This page describes the core, as it was on 17 December.
+**Newer:** since 18 December a team of local agents builds small goals next to this core: [HAL's agent team](../hal-agent-team.md). The team doesn't run through this core yet: it has its own permission gate and a logbook built the same way. This page describes the core, which hasn't changed since 17 December.
 **Source:** private repository; see [evidence](../../docs/evidence-and-claims.md#hal-9000-v2).
 
 ## The idea
@@ -21,7 +21,7 @@ flowchart TD
     CLI --> ORC[Orchestrator<br/>read-only task loop]
     ORC --> MG[Model Gateway<br/>loopback only]
     MG --> RT[Ollama on 127.0.0.1<br/>Phase 1 test: qwen3.8 main<br/>gemma4 reviewer]
-    MG -.-> Q4[Qwen4-35B-A3B, quantized<br/>via Unsloth / llama.cpp<br/>new main model, next to test]:::target
+    MG -.-> Q4[Qwen4-35B-A3B, quantized<br/>via Unsloth / llama.cpp<br/>used by the agent team,<br/>not tested here yet]:::target
     ORC --> TG[Tool Gateway<br/>validate → policy → approval → run → audit]
     subgraph PC[Protected core]
         PE[Policy engine<br/>default deny]
@@ -40,7 +40,7 @@ flowchart TD
     SK[Skill registry and<br/>capability-gap detection]:::target
     SB[Container sandbox]:::target
     TL[Trust Ladder<br/>agents earn autonomy<br/>with their track record]:::target
-    HW[Hermes: skill lifecycle<br/>manager]:::target
+    HW[Hermes: skill lifecycle<br/>manager, on hold]:::target
     LIB[(Personal AI<br/>Skill Library)]:::target
     ORC -.-> ROLES
     ORC -.-> MEM
@@ -67,9 +67,9 @@ flowchart TD
 | Docker for evaluation | **Implemented** (eval harness) | Model-proposed code is executed only inside Docker when the eval grades it. This is new V2 tooling, not the V1 sandbox carried over |
 | Runtime container sandbox | **Designed for this core** (Phase 4); built for the [agent team](../hal-agent-team.md) | Docker or Podman on WSL2, network off, read-only mounts, for running skill code. Not built. The patch-testing sandbox on my V1 page belongs to V1 |
 | Trust Ladder (agents earn autonomy from their track record) | **Levels designed; earning them planned** | Autonomy levels A0 to A3 and risk classes R0 to R4 plus X are in the architecture. Today V2 runs at A0/A1. See [The Trust Ladder](#the-trust-ladder) |
-| Hermes as skill lifecycle manager | **Designed / researched** (target, still open) | Agents report finished jobs to Hermes; it notes which skills were used and proposes refined or new skills for the Skill Library. Proposals pass the approval gate; Hermes never activates a skill itself. The decisions recorded so far (16 Dec) cover a narrower first step: Hermes Agent as an isolated worker that only reads shared skills. Not installed |
+| Hermes as skill lifecycle manager | **On hold** | HAL's agent team now reads the Skill Library itself. The design was: agents report finished jobs to Hermes; it notes which skills were used and proposes refined or new skills for the Skill Library. Proposals pass the approval gate; Hermes never activates a skill itself. The decisions recorded so far (16 Dec) cover a narrower first step: Hermes Agent as an isolated worker that only reads shared skills. Not installed |
 | Memory, knowledge, skills, gap detection | **Planned** (Phases 2 to 4) | Specified in the architecture documents |
-| Qwen4-35B-A3B as the main model | **Chosen direction, not yet tested in V2** | I'm moving the main model from qwen3.8 to Qwen4. The plan: Qwen4 (quantized with Unsloth, served by llama.cpp because Ollama can't load these files yet) as the main model, with a reviewer from a different model family on Ollama. Qwen4 already proved itself in [Night Shift](../local-ai-model-lab.md); inside V2 it still has to pass the same 32-task eval first |
+| Qwen4-35B-A3B as the main model | **In use by the [agent team](../hal-agent-team.md), not yet tested in this core** | Qwen4 (quantized by Unsloth) runs on llama.cpp, because Ollama can't load these files yet. Before it becomes the main model of this core, it has to pass the same 32-task eval |
 
 ## Evidence
 
@@ -106,13 +106,15 @@ Even at the top, some things never change:
 - Deleting things or anything that leaves my PC (risk classes R3 and R4) always needs my yes.
 - Changing its own safety rules (class X) is never allowed, at any level.
 
-**Status:** the levels A0 to A3 and the risk classes are **designed** in the V2 architecture. V2 runs at A0/A1 today. Earning levels from a track record was planned here.
+**Status:** the levels A0 to A3 and the risk classes are **designed** in the V2 architecture. V2 runs at A0/A1 today. In this core, earning levels is still a plan.
 
 **Update, 23 December:** a first version works in [HAL's agent team](../hal-agent-team.md), and I changed one rule. I no longer approve each step. Code works it out from exams with new questions and from real work, so neither an agent nor a click can promote anyone. Money, sending, publishing, private data and merging stay with me on every step.
 
 ## Where this is going: the end goal
 
-This part is **planned, not built.** But it's what I'm working toward, and it explains why V2 is built the way it is.
+This is what I'm working toward, and it explains why V2 is built the way it is.
+
+**Where it stands on 23 December:** for small goals, steps 1 to 4 exist in [HAL's agent team](../hal-agent-team.md). The brainstorm is still being tested. Bigger goals and learning from every job (step 5) are not there yet.
 
 I want to give HAL a goal, like "build me this new application", and have it handle the rest:
 
@@ -120,7 +122,7 @@ I want to give HAL a goal, like "build me this new application", and have it han
 2. **Plan and kick off the agents.** When it thinks the picture is complete, it starts the agentic workflow: it calls all the agents it needs (planning, coding, testing, reviewing) and they start building.
 3. **Come back when it's done.** I get the finished result, with what was tested and how.
 4. **Escalate when stuck.** If the local agents hit a problem they can't solve, HAL asks Claude. If Claude can fix it, the fix goes back to the agents and they keep going. If Claude can't fix it either, or nobody knows, it comes to me.
-5. **Learn from every job.** After a job, Hermes looks at which skills were used and proposes better or new ones for the Skill Library.
+5. **Learn from every job.** After a job, HAL looks at which skills were used and proposes better or new ones for the Skill Library.
 
 ```mermaid
 flowchart TD
@@ -132,10 +134,10 @@ flowchart TD
     C -->|fixed| AG
     C -->|can't fix| ME2[Comes to me]
     ME2 --> AG
-    R --> H[Hermes: learn from the job,<br/>propose skill updates]
+    R --> H[Learn from the job,<br/>propose skill updates]
 ```
 
-The safety foundation in V2 is what makes this possible. Every agent action still goes through the gateway, the policy and the audit log. Sending anything to Claude needs limits on what data leaves my PC and what it costs. And agents get more autonomy by climbing the [Trust Ladder](#the-trust-ladder), not by taking it.
+The rules of this core are what make it possible, and the goal is that every agent action goes through its gateway, policy and audit log. The agent team already follows the same rules with its own gate. Questions to Claude have limits: at most 20 a day, and never private files. And agents get more autonomy by climbing the [Trust Ladder](#the-trust-ladder), not by taking it.
 
 ## Why this design
 

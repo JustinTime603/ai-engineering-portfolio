@@ -14,7 +14,7 @@ This is the whole story behind the portfolio, from my first day with AI until no
 | Biggest system | HAL 9000 V1: about 100 documented build stages, then 207 work packages and 193 commits; 1,204 tests at the end |
 | Current system | HAL 9000 V2: a 7-phase plan, Phase 1 accepted as proposal mode, 870 tests, 80+ recorded decisions |
 | Hardware | One Windows 11 PC with an RTX 4090 (24 GB); a laptop planned as a second node |
-| Where it runs | Locally, on models served by Ollama or Unsloth Studio. No cloud API in the runtime |
+| Where it runs | Locally: first Ollama, then Unsloth Studio, and llama.cpp since 21 December. The agent team may ask Claude for advice, at most 20 times a day and never with private files |
 
 ```mermaid
 timeline
@@ -25,6 +25,7 @@ timeline
     Late November : Work packages and an automerge pipeline : Busiest day - 50 commits
     Early December : Research - memory designs, local models : V1 final report (1,204 tests) - decision to rebuild
     Mid December : V2 Phase 0 to 1c : Phase 1 eval 31/32, safety 32/32 : Skill Library : Night Shift with my local Qwen4
+    Late December : HAL's own agent team : Exams with unseen questions : Brainstorming with HAL : Public demo
 ```
 
 ---
@@ -101,8 +102,8 @@ What I'd point an AI lead to:
 - **The reviewer can block, but never approve.** If the reviewer finds nothing, that doesn't add trust, and the report says so.
 - **Honest limits, in the design itself.** The monitor runs under the same Windows account, so it can *detect* tampering but not *prevent* it. The architecture says exactly that.
 - **Two coding agents, one source of truth.** Claude and Codex both work on V2. They can't talk to each other, so they share a handoff file with rules: label what's verified, reported or assumed; never overwrite the other's work; and a proposal or a green test isn't approval.
-- **Moving to Qwen4.** After Night Shift showed what Qwen4 can do, I'm switching V2's main model from qwen3.8 to Qwen4-35B-A3B, with a reviewer from a different model family. Inside V2 it still has to pass the same eval first.
-- **Research before installing anything.** I looked into Hermes Agent (Nous Research) as a future worker and skill-library manager, and sized Qwen4 GGUF quantizations with SSD offloading against my hardware. Both are written proposals. Nothing gets downloaded or installed without a separate yes from me.
+- **Moving to Qwen4.** After Night Shift showed what Qwen4 can do, I chose Qwen4-35B-A3B as the next main model. The agent team already runs on it. The V2 core has to pass the same eval with it first.
+- **Research before installing anything.** I looked into Hermes Agent (Nous Research) as a future worker and skill-library manager, and sized Qwen4 GGUF quantizations with SSD offloading against my hardware. Nothing gets downloaded or installed without a separate yes from me. What came of it: Qwen4 now runs on llama.cpp, and Hermes is on hold because HAL can read the skill library himself.
 
 ## Chapter 5. Side projects (16 to 17 December)
 
@@ -119,7 +120,7 @@ The best part was its own lessons-learned file: eight real mistakes, most of the
 
 ## Chapter 6. The agent team, and learning to measure (18 to 23 December)
 
-Night Shift worked, so I wanted it as a fixed part of HAL. Since 18 December a team of local agents builds small goals: a planner, a test writer, a test checker, a builder and a reviewer. They all think with Qwen4 on my own graphics card. [How it works](projects/hal-agent-team.md).
+Night Shift worked, so I wanted it as a fixed part of HAL. Since 18 December a team of local agents builds small goals: a planner, a test writer, a test checker, a builder and a reviewer. They all think with Qwen4 on my own graphics card. Their code only runs in a closed Docker room without internet. [How it works](projects/hal-agent-team.md).
 
 Then I got a question I couldn't answer: is it getting better, or does it only look that way? If I keep testing on the same questions, HAL may just get good at those questions. So now only questions that nobody used while improving HAL count.
 
@@ -129,7 +130,11 @@ That changed what I dare to say:
 - **I can't say** that the whole team got smarter. A long exam went from 252 to 263 of 315, and that can be luck.
 - **I dropped things that looked good.** Letting HAL check its own answers gave no proven gain. A new way to write tests scored 27 of 30, where the old way had 30 of 30.
 
-I also asked the team for a small MCP server, so that an AI app can ask HAL what he is doing. My local agents wrote the code. It can only read.
+I also asked the team for a small MCP server, so that an AI app can ask HAL what he is doing. My local agents wrote the code. It can only read, and [the code is public](https://github.com/JustinTime603/HAL-9000-Demo/tree/main/mcp-server).
+
+**From idea to goal.** Writing a good goal was still my job, and that is the hard part. So since 22 December I can start with a rough idea. HAL asks a few questions, shows other ways with their weak spots, and writes one page. Nothing gets built before I say yes. It isn't good enough yet: in the last test he passed two of three talks.
+
+You can click through all of this in [the demo](https://justintime603.github.io/HAL-9000-Demo/).
 
 ---
 
@@ -137,7 +142,7 @@ I also asked the team for a small MCP server, so that an AI app can ask HAL what
 
 1. **Evidence over claims.** From the fake test results in week one to V2's labelled facts (verified, reported, assumed) and the evidence map in this repo.
 2. **Safety is part of the architecture, not a feature you add later.** Default deny, one gateway for every action, fail closed, approvals tied to the exact action.
-3. **Local first.** Every runtime model runs on my own hardware. Cloud was always opt-in with a budget.
+3. **Local first.** The models that do the work run on my own hardware. Claude only gives advice when the team is stuck, with a daily limit.
 4. **Only claim what the results support.** Phase 1 was accepted as proposal mode only, because that's what the evidence shows.
 5. **Knowing when to stop.** Rebuilding V1 was my most expensive decision, and my best one.
 
@@ -146,10 +151,10 @@ I also asked the team for a small MCP server, so that an AI app can ask HAL what
 - That I can write this code by hand. I can read it, review it and steer it, but the agents wrote it.
 - Production experience with real users, a team or uptime. Everything here is just me, on my own machines.
 - Anyone else reproducing my test results.
-- Large evals. Mine are small sets I built myself.
+- Evals made by someone else. Claude wrote mine, and the biggest one has 315 questions.
 
 ## What's next
 
 I want to finish V2 all the way. The end goal: I give HAL something, like "build me a new application", and it does what it needs to do. It brainstorms with me and asks questions until it has the context. Then it starts the agentic workflow, calls all the agents it needs, builds the application and comes back when it's done. If the agents get stuck, HAL asks Claude. If Claude can fix it, the fix goes back to the agents and they keep going. If Claude can't fix it either, it comes to me. And the agents earn their freedom on a Trust Ladder: the better they work, backed by real data, the more they can do on their own, while a reviewer keeps checking. Mistakes are fine; that's how they learn. See [The Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder). The full picture is in [Where this is going](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
 
-**Where that stands on 23 December:** for small goals of two to six tasks, most of this now works in [HAL's agent team](projects/hal-agent-team.md). The next steps are bigger goals, a second model as reviewer if the tests prove that it helps, and a cleaned-up public copy of the code, so you can check the quality yourself.
+**Where that stands on 23 December:** for small goals of two to six tasks, most of this now works in [HAL's agent team](projects/hal-agent-team.md). The next steps are bigger goals, a second model as reviewer if the tests prove that it helps, and a cleaned-up public copy of HAL's own code. The demo and the MCP server are already public.

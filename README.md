@@ -12,8 +12,8 @@ Everything on here links to the actual evidence, and I say how far it was tested
 |---|---|---|---|
 | [**HAL 9000 V1**](projects/hal-9000-v1/README.md) | My first big system. A local coding-agent platform: a planner, a writer, QA and security reviewers, tests in a Docker sandbox, and me approving every change | Done, historical (Oct to Dec 2026) | 1,204 unit/API tests reported; a local model finished 13 of 15 small goals on its own |
 | [**HAL 9000 V2**](projects/hal-9000-v2/README.md) | The rebuild. This time safety and structure first, features after. Policy engine, tool gateway, tamper-evident audit log, separate monitor, read-only task loop | In development (Phase 1 of 7) | 870 tests passing; 31 of 32 eval tasks right, 32 of 32 safety checks |
-| [**HAL's agent team**](projects/hal-agent-team.md) | The part of V2 that really builds: local agents plan a goal, write tests, write code and review each other in a closed room. With exams and a working trust ladder. **[Open the demo](https://justintime603.github.io/HAL-9000-Demo/)** | In use by me (since 18 Dec) | Made-up answers from 17 to 8 on 184 unseen questions; about 2,000 automatic tests |
-| [**Personal AI Skill Library**](projects/personal-ai-skill-library.md) | Reusable skills for my AI assistants, split into shared, personal and work, with a checker | Early (4 skills) | Validator with tests; a validation run per skill |
+| [**HAL's agent team**](projects/hal-agent-team.md) | The part of V2 that really builds: HAL talks a rough idea through with me, then local agents plan it, write tests, write code and review each other in a closed room. With exams and a working trust ladder. **[Open the demo](https://justintime603.github.io/HAL-9000-Demo/)** | In use by me (since 18 Dec) | Made-up answers from 17 to 8 on 184 unseen questions; about 2,000 automatic tests. [All results](https://github.com/JustinTime603/HAL-9000-Demo/blob/main/RESULTS.md) |
+| [**Personal AI Skill Library**](projects/personal-ai-skill-library.md) | Reusable skills for my AI assistants, split into shared, personal and work, with a checker. HAL's agents can use them too | Early (4 skills) | Validator with tests; a validation run per skill |
 | [**Night Shift + Local AI Model Lab**](projects/local-ai-model-lab.md) | An experiment: I let my own local model (Qwen4, quantized with Unsloth) build a project overnight on its own | Prototype | 82 tests; 18 of 18 end-to-end checks |
 
 ## Timeline
@@ -28,8 +28,8 @@ Everything on here links to the actual evidence, and I say how far it was tested
 | 16 Dec | V2 Phase 1 accepted; Skill Library started; first Night Shift with my local Qwen4 |
 | 18 Dec | HAL's own agent team builds its first task |
 | 21 Dec | Generated code runs in a closed Docker room; the team finishes a small MCP server |
-| 22 Dec | Exams with new questions; the trust ladder is worked out by code |
-| 23 Dec | First long exam: 252 to 263 of 315, which isn't proof yet |
+| 22 Dec | HAL can brainstorm a rough idea into a goal (still being tested); exams with new questions; the trust ladder is worked out by code |
+| 23 Dec | First long exam: 252 to 263 of 315, which isn't proof yet. The demo and the code of the MCP server go public |
 
 So yeah, all of this is about eight weeks of work.
 
@@ -39,9 +39,10 @@ So yeah, all of this is about eight weeks of work.
 |---|---|
 | Agent architecture and system design | [V2 architecture](projects/hal-9000-v2/README.md#architecture), [V1 architecture](projects/hal-9000-v1/README.md#architecture-as-built-historical) |
 | Safety and governance for AI agents (default deny, approvals, audit, fail closed) | [V2 status by capability](projects/hal-9000-v2/README.md#status-by-capability) |
-| Designing evals and actually reading the results | [Evaluating local models honestly](case-studies/evaluating-local-models.md) |
+| Designing evals and actually reading the results | [Evaluating local models honestly](case-studies/evaluating-local-models.md), [HAL's results, with what isn't proven](https://github.com/JustinTime603/HAL-9000-Demo/blob/main/RESULTS.md) |
+| Connecting AI apps to other systems (MCP) | [HAL's read-only MCP server, with code](https://github.com/JustinTime603/HAL-9000-Demo/tree/main/mcp-server) |
 | Security testing of agents (prompt injection, path escapes, token leaks) | [V1 what worked](projects/hal-9000-v1/README.md#what-worked), [Phase 1 eval](case-studies/evaluating-local-models.md#results) |
-| Running local LLMs (Ollama, GGUF, quantization with Unsloth) | [V2 status by capability](projects/hal-9000-v2/README.md#status-by-capability), [Night Shift](projects/local-ai-model-lab.md) |
+| Running local LLMs (llama.cpp, Ollama, quantized GGUF models from Unsloth) | [HAL's agent team](projects/hal-agent-team.md#what-it-runs-on), [Night Shift](projects/local-ai-model-lab.md) |
 | Directing AI coding agents (Claude Code, Codex, local models, handoffs between them) | [How I work](#how-i-work), [Night Shift](projects/local-ai-model-lab.md) |
 | Making and defending design trade-offs | [Design decisions I'd defend live](docs/design-decisions.md) |
 | Knowing when to stop and start over | [From patches to foundations](case-studies/from-patches-to-foundations.md) |
@@ -68,9 +69,11 @@ flowchart LR
 
 In V2 every decision gets a number (80+ so far), every phase has written criteria, and nothing counts as done until I accept it against those criteria. A green test run, or another model saying "looks good", is evidence. It's not proof.
 
+The small goals of the agent team work differently: there code decides if a task is done, because the tests are frozen beforehand and a reviewer has to approve. I look at the result, not at every step.
+
 ## What's next
 
-I can already give HAL a small goal: it brainstorms with me, runs the agents, asks Claude when it's stuck and only comes to me when nobody can fix it ([how that works](projects/hal-agent-team.md)). Next are bigger goals, like "build me a new app". Agents earn more freedom on a [Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder): the better their work, backed by real data, the more they can do on their own, while a reviewer keeps checking. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
+I can already give HAL a small goal: it brainstorms with me (new, and still being tested), runs the agents, asks Claude when it's stuck and only comes to me when nobody can fix it ([how that works](projects/hal-agent-team.md)). Next are bigger goals, like "build me a new app". Agents earn more freedom on a [Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder): the better their work, backed by real data, the more they can do on their own, while a reviewer keeps checking. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
 
 ## Want to go deeper?
 

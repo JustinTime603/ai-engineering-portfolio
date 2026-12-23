@@ -8,7 +8,7 @@ Every number and status in this portfolio, where it comes from, and its limits. 
 - **Designed / researched**: specified or explored, not implemented.
 - **Planned**: intended future work.
 
-Verified against the source files on 17 December 2026. The part about HAL's agent team was added on 23 December 2026.
+Verified against the source files on 17 December 2026. The part about HAL's agent team was added on 23 December 2026, and all pages were checked again that day. The V2 core itself has not changed since 17 December.
 
 ## Timeline
 
@@ -54,8 +54,8 @@ Verified against the source files on 17 December 2026. The part about HAL's agen
 | Docker used to run model-proposed code during evals | Implemented | `evals/phase1/run.py`, `evals/roles/v2/run.py` | Eval tooling only |
 | Runtime container sandbox | Designed | `docs/11_TECHNICAL_DECISIONS.md` (P-008, Q-004) | Phase 4; not built |
 | Reviewer can block, never approve | Implemented (proposal mode) | `development/REVIEWER_DESIGN.md`; Phase 1 run 2 | Design document still marked draft |
-| Hermes as skill lifecycle manager | Designed (target, open) | My stated direction, 17 Dec 2026; first step recorded in `development/HERMES_INTEGRATION_PROPOSAL.md`, D-098 to D-102 (isolated worker, reads shared skills only) | Not installed |
-| Qwen4 GGUF quantisation and SSD offloading | Researched | `development/QWEN4_BENCHMARK_PROPOSAL.md` | Nothing downloaded or run |
+| Hermes as skill lifecycle manager | Designed (target, open) | My stated direction, 17 Dec 2026; first step recorded in `development/HERMES_INTEGRATION_PROPOSAL.md`, D-098 to D-102 (isolated worker, reads shared skills only) | On hold since 21 Dec; not installed |
+| Qwen4 GGUF quantisation and SSD offloading | Researched for the core | `development/QWEN4_BENCHMARK_PROPOSAL.md` | The agent team runs Qwen4 since 18 Dec; not evaluated in the core |
 | Memory, knowledge, skills, gap detection | Planned | `docs/02_ROADMAP.md`, `docs/05`–`07` | Phases 2 to 4 |
 
 ## HAL's agent team
@@ -67,8 +67,14 @@ Verified against the source files on 17 December 2026. The part about HAL's agen
 | Trust ladder worked out by code | Implemented, tested | `tools/hal_trust.py`, `nightshift/autonomy.json` | Only step 1 gives extra freedom; steps 2 and 3 not built |
 | Made-up answers 17 to 8, right answers 152 to 169, on 184 unseen questions | Tested on my PC, 22 Dec | Blind comparison, 21 answers better and 4 worse | Marked by Claude; made-up project folder; one machine |
 | Long exam 252 to 263 of 315 | Tested on my PC, 23 Dec | Same questions for both versions, five rounds | No proven difference, for the total or for any role |
+| Model served by llama.cpp, loaded and unloaded by HAL | Implemented, in use since 21 Dec | `tools/hal_supervisor.py`, `nightshift/engine.json` | One model at a time on one graphics card |
+| Brainstorm from rough idea to goal | Implemented, being tested | `tools/hal_brainstorm.py`, `docs/BRAINSTORM.md`; 22 Dec | Test talks played and judged by Claude: first round failed, second round two of three; third round not done |
+| At most two fitting skills from the Skill Library per prompt | Implemented | `tools/hal_skills.py` | The effect on the work was not measured |
+| HAL makes and tests its own skills | Implemented, not in use | `tools/hal_skill_factory.py`, `docs/SKILL_FACTORY.md` | One try, with a small model in the cloud: refused, 27 of 30 points against 30 without the skill |
+| Safety net: known questions again after a change | Implemented, being tested | `tools/hal_keep.py`; first run 23 Dec | Not yet shown to catch a real loss |
+| Questions to Claude: at most 20 a day, no private files | Implemented | `tools/hal_ticket.py`, `nightshift/hal_builder.json` | The answer is advice only |
 | About 2,000 automatic tests | Tested, 23 Dec | 2,004 passed on the newest version | Run in a cloud container; they show that nothing broke, not that answers are good |
-| Read-only MCP server with three tools | Implemented; run by hand on 23 Dec | `server.py`, `brief.py` | Not checked in Claude Desktop |
+| Read-only MCP server with three tools | Implemented; run by hand on 23 Dec | [Public code](https://github.com/JustinTime603/HAL-9000-Demo/tree/main/mcp-server) | Not checked in Claude Desktop |
 
 ## Personal AI Skill Library
 
@@ -85,7 +91,7 @@ Verified against the source files on 17 December 2026. The part about HAL's agen
 | Built by my local Qwen4-35B-A3B (quantized GGUF) in Unsloth Studio, about 134 tok/s, 32K context; prompts co-written with ChatGPT | Fact | Unsloth Studio chat export (17 Dec 2026); execution plan names Unsloth Studio's Python | Speed is one reading from the chat UI |
 | Runtime foundation: 69/69 tests; milestones 1.1 to 1.4 with regression tests and a blind self-audit (PASS with remaining risks) | Tested | `NIGHT_SHIFT_HANDOFF.md`, `TEST_RESULTS.md`, `reports/milestone_1*` | Audit done by the same model that wrote the code |
 | Planned at about 4 hours (ChatGPT's estimate), done in about 30 minutes | Reported by me | My own timing; the 4-hour budget is in the execution plan | Not measured by the logs |
-| Model Router for the runtime foundation | Planned | Unsloth chat export: workspace located, implementation not started | |
+| Model Router for the runtime foundation | Not built | Unsloth chat export: workspace located, implementation not started | The work went on in HAL's agent team |
 | 82 tests passing | Tested | `local_ai_model_lab/PHASE2_TEST_RESULTS.md`, 17 Dec | Run by the agent on my PC |
 | 18/18 end-to-end API checks | Tested | `local_ai_model_lab/FINAL_REPORT.md`, `SMOKE_RESULTS.txt` | HTTP level only |
 | No real inference; mock benchmarks only | Fact | `local_ai_model_lab/README.md` | |

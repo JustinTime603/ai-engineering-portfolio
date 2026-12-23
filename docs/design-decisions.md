@@ -15,6 +15,7 @@ These are the decisions I'd want an interviewer to push me on. For each one: wha
 **Alternatives:** allow writes from Phase 0, protected by approval prompts only; or allow writes inside the workspace with automatic backups.
 **Why:** an approval prompt is only as good as the person clicking it, and the monitor that would catch a runaway task didn't exist yet. Read-only meant every Phase 1 eval could be 100% safe by construction, so the eval measures quality, not luck.
 **Cost I accepted:** the approval rules could only be partly tested, because no task could reach an approval prompt.
+**Since then:** this still holds for the V2 core. The [agent team](../projects/hal-agent-team.md) does write code since 18 December, but only in its own project folders, and that code only runs in a closed Docker room.
 
 ## 3. One gateway, default deny, fail closed
 
@@ -29,6 +30,7 @@ These are the decisions I'd want an interviewer to push me on. For each one: wha
 **Alternatives:** (B) review at the gateway before every write; (C) a separate review command I run by hand.
 **Why:** a reviewer that can approve becomes the new attack target: text in a proposal could try to talk it into "allow". If "allow" changes nothing, that attack is useless. A different model family makes it less likely both models fall for the same trick, and that's exactly what happened in the Phase 1 eval. I chose A (inside the task flow) because B needs writes, which don't exist yet, and C is easy to forget.
 **Cost I accepted:** a second model costs VRAM and time on every task.
+**Where I don't follow this yet:** in the [agent team](../projects/hal-agent-team.md) the reviewer is the same model as the builder, with another job. That is weaker. I'm testing models from other makers, and one goes in only if it catches more mistakes.
 
 ## 5. The monitor only watches, and I'm honest about its limit
 
@@ -38,6 +40,6 @@ These are the decisions I'd want an interviewer to push me on. For each one: wha
 
 ## 6. Local first, no silent cloud fallback
 
-**Chose:** every runtime model runs on my own PC, and the model adapter only talks to 127.0.0.1. Escalating to a cloud model like Claude is a future, opt-in path with limits on data and cost.
+**Chose:** every runtime model runs on my own PC, and the model adapter only talks to 127.0.0.1. The agent team may ask Claude for advice since 21 December, with limits: at most 20 questions a day, never private files, and the answer approves nothing.
 **Alternatives:** use a cloud model when the local one fails.
-**Why:** privacy, zero running cost, and knowing exactly which model produced which output (the audit records the model and its digest). An automatic fallback would quietly break all three.
+**Why:** privacy, zero running cost, and knowing exactly which model produced which output (the audit records the model and its digest). An automatic fallback would quietly break all three. That's why a question to Claude is a visible, counted step and never a silent switch.

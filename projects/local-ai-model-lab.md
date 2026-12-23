@@ -1,6 +1,6 @@
 # Night Shift: letting my own local model build overnight
 
-**Status:** experiment, 16 to 17 December 2026.
+**Status:** finished experiment, 16 to 17 December 2026. It grew into [HAL's agent team](hal-agent-team.md), which I use now.
 **Who built it:** my own local model. Qwen4-35B-A3B, a quantized GGUF, running in Unsloth Studio on my RTX 4090 at about 134 tokens per second with a 32K context window. No Claude, no cloud. I wrote the prompts together with ChatGPT, which I used as a prompt-engineering partner.
 
 ## The idea
@@ -54,7 +54,7 @@ Important: **the Model Lab doesn't run real inference.** Benchmarks use a mock e
 | Model Lab: 82 tests passing (51 from v1.0, 31 for the runtime registry) | Run by the model on my PC (Windows 11, Unsloth Studio's Python) |
 | Model Lab: 18 of 18 end-to-end API checks, including surviving a server restart | HTTP level only; nobody clicked through the dashboard in a browser |
 
-**Next:** a Model Router in the runtime foundation. The model has located the right place for it, but it's not built yet.
+**What came next:** the idea lives on in [HAL's agent team](hal-agent-team.md). The biggest change is that no agent approves its own work there. Since 21 December the model runs on llama.cpp instead of Unsloth Studio, and HAL starts and stops it. The Model Router I had planned here was never built.
 
 ## What I learned
 

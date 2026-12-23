@@ -9,7 +9,7 @@ Before December I honestly didn't know what "skills" for AI assistants were. The
 
 ## What it is
 
-My own small library of reusable engineering skills (`SKILL.md` plus a manifest and a validation record) that work across AI assistants: Claude Code, Codex, and later HAL. The core instructions are platform independent; per-platform adapters are kept separate and nothing installs itself.
+My own small library of reusable engineering skills (`SKILL.md` plus a manifest and a validation record) that work across AI assistants: Claude Code, Codex and, since 21 December, HAL's agents. The core instructions are platform independent; per-platform adapters are kept separate and nothing installs itself.
 
 ## Design
 
@@ -25,6 +25,11 @@ flowchart LR
 
 - **Scope isolation:** personal and work skills may use shared skills, never each other. An `environments.json` file states which categories each environment may load. Isolation is enforced by configuration and a checker, not by a model's judgement.
 - **Validation:** `tools/validate.py` checks the library structure and manifests, with its own unit tests. Each skill has a recorded validation run.
+
+## In HAL (added 23 December 2026)
+
+- **HAL reads the library.** It loads one environment at a time and gives a task at most two skills that fit.
+- **HAL can make skills too, but they aren't used yet.** Each new skill gets test tasks, done with and without it, and only a clearly better one is kept. The first try was refused: 27 of 30 points with the skill, 30 of 30 without. HAL's own skills stay off until a test shows that the work gets better.
 
 ## Current skills (shared)
 
@@ -51,9 +56,8 @@ flowchart LR
     U -->|I approve| S
 ```
 
-So the library keeps improving from real projects, not from guesses. Later Hermes should run this loop for every agent job inside HAL.
+So the library keeps improving from real projects, not from guesses.
 
+Also on the list: a foundation layer (principles and standards) next to the skills layer, and skills for task decomposition and adversarial review. These are proposals, not built.
 
-A foundation layer (principles and standards) next to the skills layer, and skills for task decomposition and adversarial review. These are proposals, not built.
-
-In the HAL 9000 V2 target design, Hermes manages this library's lifecycle: it learns from finished agent jobs and proposes new or refined skills, which are only added after approval. See [HAL 9000 V2](hal-9000-v2/README.md#status-by-capability). Not built.
+The first plan was that Hermes Agent would manage this library. That is on hold, because HAL now does the first parts himself.

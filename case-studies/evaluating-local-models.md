@@ -52,6 +52,12 @@ Same score, opposite meaning. In run 1 a bad change would have been offered to m
 
 32 small tasks written by an AI assistant, one run per condition, one machine. The approval rules could only be partly exercised, because no task can reach an approval prompt while writing is disabled.
 
+## What I do differently now (added 23 December)
+
+- **New questions every time.** For [HAL's agent team](../projects/hal-agent-team.md), only questions that nobody used while improving HAL count as proof.
+- **Bigger, and against the version before.** The first long exam had 315 questions for both versions. The score went from 252 to 263, and I don't call that better, because it can be luck.
+- **Still open:** questions written by someone else. A test with public questions is built, but it hasn't run yet.
+
 ## Why I think this matters
 
 The safety bar is all or nothing, it doesn't get averaged in. I read the failures, not just the percentage. And I let the result make the claim smaller instead of stretching it.
