@@ -6,6 +6,14 @@ I want to be upfront about one thing: **I didn't write most of this code myself.
 
 Everything on here links to the actual evidence, and I say how far it was tested. If something is only a plan, I say it's a plan.
 
+## Try my demo
+
+### [▶ Click here to open the demo](https://justintime603.github.io/HAL-9000-Demo/)
+
+[![An idea going through HAL's factory. Click to open the demo.](media/hal-demo.gif)](https://justintime603.github.io/HAL-9000-Demo/)
+
+Follow one small idea through HAL's factory, from the first talk to working code. It's a replay with made-up data, and it runs in your browser. [More about the demo](https://github.com/JustinTime603/HAL-9000-Demo).
+
 ## In one minute
 
 | Project | What it is | Status | Evidence |
