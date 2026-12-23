@@ -1,4 +1,4 @@
-# My engineering journey: seven weeks of building with AI
+# My engineering journey: eight weeks of building with AI
 
 This is the whole story behind the portfolio, from my first day with AI until now. I wrote it for someone who's thinking about hiring me, so I'm also including the stuff that went wrong. Short version: [README](README.md).
 
@@ -9,7 +9,7 @@ This is the whole story behind the portfolio, from my first day with AI until no
 | | |
 |---|---|
 | Day one | 26 October 2026 (the oldest file in my AI folder) |
-| Time covered | About 7 weeks, until 17 December 2026 |
+| Time covered | About 8 weeks, until 23 December 2026 |
 | What I built | 2 versions of a local AI assistant, a skill library, overnight builds by my own local model, and early voice and game experiments |
 | Biggest system | HAL 9000 V1: about 100 documented build stages, then 207 work packages and 193 commits; 1,204 tests at the end |
 | Current system | HAL 9000 V2: a 7-phase plan, Phase 1 accepted as proposal mode, 870 tests, 80+ recorded decisions |
@@ -117,6 +117,20 @@ It built two things:
 
 The best part was its own lessons-learned file: eight real mistakes, most of them tests written against an API it imagined instead of the real code. That's the same thing I ran into on day one, but now the process caught it. [Details](projects/local-ai-model-lab.md).
 
+## Chapter 6. The agent team, and learning to measure (18 to 23 December)
+
+Night Shift worked, so I wanted it as a fixed part of HAL. Since 18 December a team of local agents builds small goals: a planner, a test writer, a test checker, a builder and a reviewer. They all think with Qwen4 on my own graphics card. [How it works](projects/hal-agent-team.md).
+
+Then I got a question I couldn't answer: is it getting better, or does it only look that way? If I keep testing on the same questions, HAL may just get good at those questions. So now only questions that nobody used while improving HAL count.
+
+That changed what I dare to say:
+
+- **I can say** that HAL makes up less: from 17 to 8 made-up answers on 184 unseen questions.
+- **I can't say** that the whole team got smarter. A long exam went from 252 to 263 of 315, and that can be luck.
+- **I dropped things that looked good.** Letting HAL check its own answers gave no proven gain. A new way to write tests scored 27 of 30, where the old way had 30 of 30.
+
+I also asked the team for a small MCP server, so that an AI app can ask HAL what he is doing. My local agents wrote the code. It can only read.
+
 ---
 
 ## What keeps coming back
@@ -138,4 +152,4 @@ The best part was its own lessons-learned file: eight real mistakes, most of the
 
 I want to finish V2 all the way. The end goal: I give HAL something, like "build me a new application", and it does what it needs to do. It brainstorms with me and asks questions until it has the context. Then it starts the agentic workflow, calls all the agents it needs, builds the application and comes back when it's done. If the agents get stuck, HAL asks Claude. If Claude can fix it, the fix goes back to the agents and they keep going. If Claude can't fix it either, it comes to me. And the agents earn their freedom on a Trust Ladder: the better they work, backed by real data, the more they can do on their own, while a reviewer keeps checking. Mistakes are fine; that's how they learn. See [The Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder). The full picture is in [Where this is going](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
 
-The next concrete steps toward that: Phase 2 (memory and knowledge), then the careful route to letting HAL write files, under the same gates. And a cleaned-up public copy of the V2 code, so you can check the quality yourself.
+**Where that stands on 23 December:** for small goals of two to six tasks, most of this now works in [HAL's agent team](projects/hal-agent-team.md). The next steps are bigger goals, a second model as reviewer if the tests prove that it helps, and a cleaned-up public copy of the code, so you can check the quality yourself.

@@ -2,6 +2,7 @@
 
 **Status:** in development. Phase 1 of 7. Started 10 December 2026 (internal working name: JARVIS Next).
 **My role:** I'm the product owner and architect. Claude Code and Codex build it, and I accept each phase against written criteria. There are more than 80 numbered decisions in the decision log.
+**Newer:** since 18 December a team of local agents builds small goals next to this core: [HAL's agent team](../hal-agent-team.md). This page describes the core, as it was on 17 December.
 **Source:** private repository; see [evidence](../../docs/evidence-and-claims.md#hal-9000-v2).
 
 ## The idea
@@ -64,7 +65,7 @@ flowchart TD
 | Read-only task loop | **Implemented and tested** (Phase 1c) | Plans, reads workspace files, proposes a diff, safety-scans it, writes a report. Writes nothing to the workspace |
 | Model roles: main + independent reviewer | **Tested in proposal mode** | Main model `qwen3.8`, reviewer `gemma4:26b`. Phase 1 accepted conditionally, as proposal mode only |
 | Docker for evaluation | **Implemented** (eval harness) | Model-proposed code is executed only inside Docker when the eval grades it. This is new V2 tooling, not the V1 sandbox carried over |
-| Runtime container sandbox | **Designed** (Phase 4) | Docker or Podman on WSL2, network off, read-only mounts, for running skill code. Not built. The patch-testing sandbox on my V1 page belongs to V1 |
+| Runtime container sandbox | **Designed for this core** (Phase 4); built for the [agent team](../hal-agent-team.md) | Docker or Podman on WSL2, network off, read-only mounts, for running skill code. Not built. The patch-testing sandbox on my V1 page belongs to V1 |
 | Trust Ladder (agents earn autonomy from their track record) | **Levels designed; earning them planned** | Autonomy levels A0 to A3 and risk classes R0 to R4 plus X are in the architecture. Today V2 runs at A0/A1. See [The Trust Ladder](#the-trust-ladder) |
 | Hermes as skill lifecycle manager | **Designed / researched** (target, still open) | Agents report finished jobs to Hermes; it notes which skills were used and proposes refined or new skills for the Skill Library. Proposals pass the approval gate; Hermes never activates a skill itself. The decisions recorded so far (16 Dec) cover a narrower first step: Hermes Agent as an isolated worker that only reads shared skills. Not installed |
 | Memory, knowledge, skills, gap detection | **Planned** (Phases 2 to 4) | Specified in the architecture documents |
@@ -105,7 +106,9 @@ Even at the top, some things never change:
 - Deleting things or anything that leaves my PC (risk classes R3 and R4) always needs my yes.
 - Changing its own safety rules (class X) is never allowed, at any level.
 
-**Status:** the levels A0 to A3 and the risk classes are **designed** in the V2 architecture. V2 runs at A0/A1 today. Earning levels from a track record is **planned**: that's the next big thing to build after memory.
+**Status:** the levels A0 to A3 and the risk classes are **designed** in the V2 architecture. V2 runs at A0/A1 today. Earning levels from a track record was planned here.
+
+**Update, 23 December:** a first version works in [HAL's agent team](../hal-agent-team.md), and I changed one rule. I no longer approve each step. Code works it out from exams with new questions and from real work, so neither an agent nor a click can promote anyone. Money, sending, publishing, private data and merging stay with me on every step.
 
 ## Where this is going: the end goal
 

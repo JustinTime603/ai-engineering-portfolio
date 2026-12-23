@@ -8,7 +8,7 @@ Every number and status in this portfolio, where it comes from, and its limits. 
 - **Designed / researched**: specified or explored, not implemented.
 - **Planned**: intended future work.
 
-Verified against the source files on 17 December 2026.
+Verified against the source files on 17 December 2026. The part about HAL's agent team was added on 23 December 2026.
 
 ## Timeline
 
@@ -57,6 +57,18 @@ Verified against the source files on 17 December 2026.
 | Hermes as skill lifecycle manager | Designed (target, open) | My stated direction, 17 Dec 2026; first step recorded in `development/HERMES_INTEGRATION_PROPOSAL.md`, D-098 to D-102 (isolated worker, reads shared skills only) | Not installed |
 | Qwen4 GGUF quantisation and SSD offloading | Researched | `development/QWEN4_BENCHMARK_PROPOSAL.md` | Nothing downloaded or run |
 | Memory, knowledge, skills, gap detection | Planned | `docs/02_ROADMAP.md`, `docs/05`–`07` | Phases 2 to 4 |
+
+## HAL's agent team
+
+| Claim | Status | Source | Limits |
+|---|---|---|---|
+| Planner, test writer, test checker, builder and reviewer on local Qwen4-35B-A3B (llama.cpp) | Implemented, in use | `tools/hal_planner.py`, `tools/hal_builder.py`; first version 18 Dec | Small goals of 2 to 6 tasks; the same model plays every role |
+| Generated code only runs in Docker without network | Implemented, tested | `tools/hal_workshop.py`, `docs/WORKSHOP.md` | No outside security check |
+| Trust ladder worked out by code | Implemented, tested | `tools/hal_trust.py`, `nightshift/autonomy.json` | Only step 1 gives extra freedom; steps 2 and 3 not built |
+| Made-up answers 17 to 8, right answers 152 to 169, on 184 unseen questions | Tested on my PC, 22 Dec | Blind comparison, 21 answers better and 4 worse | Marked by Claude; made-up project folder; one machine |
+| Long exam 252 to 263 of 315 | Tested on my PC, 23 Dec | Same questions for both versions, five rounds | No proven difference, for the total or for any role |
+| About 2,000 automatic tests | Tested, 23 Dec | 2,004 passed on the newest version | Run in a cloud container; they show that nothing broke, not that answers are good |
+| Read-only MCP server with three tools | Implemented; run by hand on 23 Dec | `server.py`, `brief.py` | Not checked in Claude Desktop |
 
 ## Personal AI Skill Library
 

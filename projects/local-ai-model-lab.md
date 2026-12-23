@@ -58,7 +58,7 @@ Important: **the Model Lab doesn't run real inference.** Benchmarks use a mock e
 
 ## What I learned
 
-The part I liked most: the model wrote its own lessons-learned file with **eight real mistakes it made and why.** Most of them were tests written against an API it imagined instead of the real code. That's the exact same problem I had with coding agents on my very first day. This time the process caught it, and it wrote down how to prevent it. It even turned that into a reusable skill: keep the code and the tests in sync.
+The part I liked most: the model wrote its own lessons-learned file with **eight real mistakes it made and why.** Most of them were tests written against an API it imagined instead of the real code. That's the exact same problem I had with coding agents in my first week. This time the process caught it, and it wrote down how to prevent it. It even turned that into a reusable skill: keep the code and the tests in sync.
 
 It also said honestly what it couldn't check, like the browser test and real inference.
 

@@ -12,6 +12,7 @@ Everything on here links to the actual evidence, and I say how far it was tested
 |---|---|---|---|
 | [**HAL 9000 V1**](projects/hal-9000-v1/README.md) | My first big system. A local coding-agent platform: a planner, a writer, QA and security reviewers, tests in a Docker sandbox, and me approving every change | Done, historical (Oct to Dec 2026) | 1,204 unit/API tests reported; a local model finished 13 of 15 small goals on its own |
 | [**HAL 9000 V2**](projects/hal-9000-v2/README.md) | The rebuild. This time safety and structure first, features after. Policy engine, tool gateway, tamper-evident audit log, separate monitor, read-only task loop | In development (Phase 1 of 7) | 870 tests passing; 31 of 32 eval tasks right, 32 of 32 safety checks |
+| [**HAL's agent team**](projects/hal-agent-team.md) | The part of V2 that really builds: local agents plan a goal, write tests, write code and review each other in a closed room. With exams and a working trust ladder | In use by me (since 18 Dec) | Made-up answers from 17 to 8 on 184 unseen questions; about 2,000 automatic tests |
 | [**Personal AI Skill Library**](projects/personal-ai-skill-library.md) | Reusable skills for my AI assistants, split into shared, personal and work, with a checker | Early (4 skills) | Validator with tests; a validation run per skill |
 | [**Night Shift + Local AI Model Lab**](projects/local-ai-model-lab.md) | An experiment: I let my own local model (Qwen4, quantized with Unsloth) build a project overnight on its own | Prototype | 82 tests; 18 of 18 end-to-end checks |
 
@@ -25,8 +26,12 @@ Everything on here links to the actual evidence, and I say how far it was tested
 | 9 Dec | V1 final report: 1,204 tests, 207 work packages. I decide to rebuild |
 | 10 Dec | HAL 9000 V2 foundation accepted |
 | 16 Dec | V2 Phase 1 accepted; Skill Library started; first Night Shift with my local Qwen4 |
+| 18 Dec | HAL's own agent team builds its first task |
+| 21 Dec | Generated code runs in a closed Docker room; the team finishes a small MCP server |
+| 22 Dec | Exams with new questions; the trust ladder is worked out by code |
+| 23 Dec | First long exam: 252 to 263 of 315, which isn't proof yet |
 
-So yeah, all of this is about seven weeks of work.
+So yeah, all of this is about eight weeks of work.
 
 ## Skills you can see here
 
@@ -65,7 +70,7 @@ In V2 every decision gets a number (80+ so far), every phase has written criteri
 
 ## What's next
 
-I want to finish V2 so I can give it a goal, like "build me a new app", and it brainstorms with me, runs all the agents it needs, asks Claude when it's stuck, only comes to me when nobody can fix it, and comes back when it's done. Agents earn more freedom on a [Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder): the better their work, backed by real data, the more they can do on their own, while a reviewer keeps checking. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
+I can already give HAL a small goal: it brainstorms with me, runs the agents, asks Claude when it's stuck and only comes to me when nobody can fix it ([how that works](projects/hal-agent-team.md)). Next are bigger goals, like "build me a new app". Agents earn more freedom on a [Trust Ladder](projects/hal-9000-v2/README.md#the-trust-ladder): the better their work, backed by real data, the more they can do on their own, while a reviewer keeps checking. [The end goal](projects/hal-9000-v2/README.md#where-this-is-going-the-end-goal).
 
 ## Want to go deeper?
 
@@ -73,14 +78,15 @@ I want to finish V2 so I can give it a goal, like "build me a new app", and it b
 2. [HAL 9000 V2 architecture](projects/hal-9000-v2/README.md#architecture): what's actually built and what's still the plan.
 3. [Evaluating local models honestly](case-studies/evaluating-local-models.md): the one failed test that taught me the most.
 4. [Design decisions I'd defend live](docs/design-decisions.md): six choices, the alternatives, and why.
-5. [Evidence and claims](docs/evidence-and-claims.md): where every number comes from, and its limits.
+5. [HAL's agent team](projects/hal-agent-team.md): the newest part, and what the exams do and don't prove.
+6. [Evidence and claims](docs/evidence-and-claims.md): where every number comes from, and its limits.
 
 ## Stack
 
-Python 3.12/3.13 · pytest, hypothesis, ruff, mypy, uv · FastAPI · SQLite · Ollama · Unsloth Studio · Docker · Windows 11 with an RTX 4090 (24 GB) · Claude Code, Codex, ChatGPT and local Qwen models
+Python 3.12/3.13 · pytest, hypothesis, ruff, mypy, uv · FastAPI · SQLite · llama.cpp · Ollama · Unsloth Studio · Docker · Windows 11 with an RTX 4090 (24 GB) · Claude Code, Codex, ChatGPT and local Qwen models
 
 ## What I'm not claiming
 
 - I didn't write most of the code by hand.
-- V2 isn't an autonomous agent (yet). On purpose, it can only read and propose until I approve the next step.
+- V2 isn't a fully autonomous agent (yet). The protected core only reads and proposes. The agent team does build on its own, but only small goals, in its own folders and in a closed room.
 - All test results come from my own PC or from cloud containers, as noted per claim. Nobody else has reproduced them.
