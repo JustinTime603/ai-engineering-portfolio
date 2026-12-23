@@ -1,5 +1,7 @@
 # HAL's agent team
 
+**Try it:** [open the clickable demo](https://justintime603.github.io/hal-9000-demo/) with example data. [The repository](https://github.com/JustinTime603/hal-9000-demo) also has the test results and the MCP server.
+
 **Status:** In use on my own PC since 18 December 2026. It handles small goals of two to six tasks.
 **My role:** I decide what gets built, set the rules, choose between options and check the results. Claude writes much of the code of HAL itself. What HAL builds is written by the local agents.
 **Source:** private repository; see [evidence](../docs/evidence-and-claims.md#hals-agent-team).
@@ -42,7 +44,7 @@ For the truth test, Claude marked the answers without knowing which version gave
 
 ## A small MCP server, written by the team
 
-MCP is a standard way to connect an AI app to another system through tools. I asked for a server that lets an AI app ask HAL three things: how everything is going, how one project is going, and what is waiting for me. The local agents wrote the code. It can only read. It answers correctly when it is run; using it in Claude Desktop hasn't been checked yet.
+MCP is a standard way to connect an AI app to another system through tools. I asked for a server that lets an AI app ask HAL three things: how everything is going, how one project is going, and what is waiting for me. The local agents wrote the code. It can only read. [The code is in the demo repository](https://github.com/JustinTime603/hal-9000-demo/tree/main/mcp-server). It answers correctly when it is run; using it in Claude Desktop hasn't been checked yet.
 
 ## Limits
 
