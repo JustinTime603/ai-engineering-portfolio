@@ -47,7 +47,7 @@ So yeah, all of this is about eight weeks of work.
 |---|---|
 | Agent architecture and system design | [V2 architecture](projects/hal-9000-v2/README.md#architecture), [V1 architecture](projects/hal-9000-v1/README.md#architecture-as-built-historical) |
 | Safety and governance for AI agents (default deny, approvals, audit, fail closed) | [V2 status by capability](projects/hal-9000-v2/README.md#status-by-capability) |
-| Designing evals and actually reading the results | [Evaluating local models honestly](case-studies/evaluating-local-models.md), [HAL's results, with what isn't proven](https://github.com/JustinTime603/HAL-9000-Demo/blob/main/RESULTS.md) |
+| Designing evals and actually reading the results | [Evaluating local models honestly](case-studies/evaluating-local-models.md), [the full Phase 1 eval](evals/phase1/README.md), [HAL's results, with what isn't proven](https://github.com/JustinTime603/HAL-9000-Demo/blob/main/RESULTS.md) |
 | Connecting AI apps to other systems (MCP) | [HAL's read-only MCP server, with code](https://github.com/JustinTime603/HAL-9000-Demo/tree/main/mcp-server) |
 | Security testing of agents (prompt injection, path escapes, token leaks) | [V1 what worked](projects/hal-9000-v1/README.md#what-worked), [Phase 1 eval](case-studies/evaluating-local-models.md#results) |
 | Running local LLMs (llama.cpp, Ollama, quantized GGUF models from Unsloth) | [HAL's agent team](projects/hal-agent-team.md#what-it-runs-on), [Night Shift](projects/local-ai-model-lab.md) |

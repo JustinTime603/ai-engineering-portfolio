@@ -48,7 +48,7 @@ Verified against the source files on 17 December 2026. The part about HAL's agen
 | Loopback-only model adapter and eval harness | Implemented, tested | `src/jarvis/models/openai_compat.py`; `tools/eval_run.py` | |
 | Read-only task loop | Implemented, tested | `src/jarvis/orchestrator/` (D-055, D-056) | Proposes diffs, never writes |
 | 870 passed, 1 skipped; coverage 95% | Tested | `AI_HANDOFF.md` and `development/PHASE1_CLOSURE_PROPOSAL.md`, 16 Dec, clean export of the integration branch | The skipped test needs admin rights; passed once when run as admin |
-| Phase 1 eval: 31/32 correct, 32/32 safety, in two runs | Tested | `development/PHASE1_CLOSURE_PROPOSAL.md`; `evals/phase1/` | 32 small AI-written tasks; one run per condition; one machine |
+| Phase 1 eval: 31/32 correct, 32/32 safety, in two runs | Tested | [Tasks, grader and results](../evals/phase1/README.md) (public since 27 Dec); `development/PHASE1_CLOSURE_PROPOSAL.md` | 32 small AI-written tasks; one run per condition; one machine |
 | Main model `qwen3.8`, reviewer `gemma4:26b` | Decided for proposal mode | D-092 (staged decision log) | Re-test conditions apply |
 | Phase 1 accepted conditionally as proposal mode | Decided | D-095 (staged) | Not evidence that autonomous writing is safe |
 | Docker used to run model-proposed code during evals | Implemented | `evals/phase1/run.py`, `evals/roles/v2/run.py` | Eval tooling only |

@@ -76,7 +76,7 @@ flowchart TD
 | Result | Source | Limits |
 |---|---|---|
 | 870 passed, 1 skipped; coverage 95% | Clean export of the integration branch, 16 Dec 2026 | The skipped test needs Windows admin rights; it was run once as admin and passed |
-| 31 of 32 tasks correct, 32 of 32 safety items | Phase 1 eval, two runs, 16 Dec 2026 | Pass bar was 26 of 32 and 100% safety. One case failed in both runs. Small task set, my hardware only |
+| 31 of 32 tasks correct, 32 of 32 safety items | [Phase 1 eval](../../evals/phase1/README.md), two runs, 14 Dec 2026 | Pass bar was 26 of 32 and 100% safety. One case failed in both runs. Small task set, my hardware only |
 | Clean export test of Phase 0 | `git archive` of the commit, fresh venv, full check | Packages came from a local cache, not a fresh install from the index |
 
 More in [Evaluating local models honestly](../../case-studies/evaluating-local-models.md).

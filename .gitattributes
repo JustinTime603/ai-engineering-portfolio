@@ -1,0 +1,2 @@
+# Keep the eval files byte for byte, so the SHA-256 in the reports still matches
+evals/phase1/** -text
